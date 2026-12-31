@@ -1,0 +1,6 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.oyun.tekdugme'
+    compileSdk 34
+    defaultConfig { applicationId 'com.oyun.tekdugme'; minSdk 24; targetSdk 34; versionCode 3; versionName "3.0" }
+}

@@ -1,0 +1,76 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;background:#1d1238;color:#fff;font-family:sans-serif;text-align:center;user-select:none;-webkit-user-select:none}
+#ust{font-size:20px;color:#ffc857}
+#halka{width:92vw;height:92vw;max-width:420px;max-height:420px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#btn{width:82%;height:82%;border-radius:50%;border:0;background:#3a2470;color:#fff;font-size:23px;font-weight:bold;padding:22px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:pre-line}
+#btn:active{transform:scale(.96);background:#503399}
+#dil{display:none;position:fixed;inset:0;background:#1d1238;grid-template-columns:1fr 1fr;gap:12px;padding:24px;z-index:2;overflow:auto}#dil button,#g{background:#3a2470;color:#fff;border:0;border-radius:14px;font-size:20px;padding:10px}#btn,#alt{unicode-bidi:plaintext}
+</style>
+<div id="dil"></div><button id="g">🌐</button><div id="ust"></div><div id="halka"><button id="btn"></button></div><div id="alt"></div>
+<script>
+const P=n=>T(2).replace("{n}",n);
+const F=(y,c,s,once)=>({uret:()=>[y(),c,s,once&&(()=>once())]});
+const B=[
+F(()=>P(1),1,5),F(()=>P(3),3,5),F(()=>T(3),0,4),F(()=>T(4)+"\n4",0,4),F(()=>P("2+1"),3,5),
+F(()=>T(10)+"\n▲ ■",7,7),F(()=>"🐱 = ?\n🐱🐶🐱🐭🐱",3,5),F(()=>"⭐⭐⭐⭐\n⭐⭐⭐⭐",8,8),F(()=>T(5),4,6),F(()=>"🍎 = ?\n🍎🍌🍎🍇🍎",3,5),
+F(()=>P(1),1,4),F(()=>"3² − 6",3,6),F(()=>T(23),4,8),F(()=>P(2),2,4),F(()=>"12 ÷ 2 ÷ 2",3,5),
+F(()=>"<span style='color:#ff5a5a'>"+T(12)+"</span>\n"+T(13),2,6),F(()=>T(11),3,6),F(()=>"2+2×2−1",5,5),F(()=>"16 ÷ 4",4,4),F(()=>T(14),2,4,()=>T(6)+":\n7 2 9"),
+F(()=>T(15),2,6),F(()=>T(7)+" 4: 🔢 × 2",8,6),F(()=>T(16),7,7),F(()=>"3 &lt; ? &lt; 7\n2n+1",5,5),F(()=>"√49 − 4",3,5),
+F(()=>T(22),4,4),F(()=>"1, 1, 2, 3, 5, ?",8,5),F(()=>T(7)+" 20: Σ − 10",8,9),F(()=>T(7)+" 4 🔢\n+ "+T(7)+" 7 🐱\n+ "+T(7)+" 6 📐",14,12),F(()=>T(7)+" 7 🐱 × "+T(7)+" 4 🔢\n− "+T(7)+" 23 🐑\n× 2",10,11)];
+// 31-130: otomatik üretilen, giderek zorlaşan sorular
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const sec=a=>a[r(0,a.length-1)];
+const G=[
+z=>{const a=r(2,4+z),b=r(1,a-1);return[`${a} − ${b}`,a-b]},
+z=>{const n=r(2,4+z),a=Array(n).fill("🐱");for(let k=r(2,4+z*2);k--;)a.splice(r(0,a.length),0,sec(["🐶","🦊","🐭"]));return["🐱 = ?\n"+a.join(""),n]},
+z=>{const a=r(2,3+z),b=r(2,3),c=r(1,a*b-1);return[`${a} × ${b} − ${c}`,a*b-c]},
+z=>{const d=Array.from({length:3+Math.floor(z/2)},()=>r(1,9)),k=r(0,d.length-1);return[T(17).replace("{n}",k+1),d[k],()=>T(6)+":\n"+d.join(" ")]},
+z=>{const n=r(2,9);return[T(18).replace("{n}",n),n%2?4:2]},
+z=>{const a=r(2,6),f=r(2,3),n=4+Math.floor(z/3),s=[...Array(n)].map((_,k)=>a+k*f);return["MAX − MIN\n"+s.sort(()=>Math.random()-.5).join(", "),(n-1)*f]},
+z=>{const c=[["kırmızı","#ff5a5a"],["yeşil","#5ddc7a"],["mavi","#5aa8ff"]],h=sec(c),n=3+z;let s="",k=0;for(let j=0;j<n;j++){const x=sec(c),y=sec(c);if(x===h)k++;s+=`<span style="color:${x[1]}">■</span> `}return[`<span style="color:${h[1]}">●</span> = ?\n${s}`,k]},
+z=>{const a=r(3,6),b=r(2,4),c=r(2,a+b-1);return[`(${a} + ${b} − ${c}) × 2`,(a+b-c)*2]},
+z=>{const a=r(2,9),b=r(2,9),c=r(1,3);return[T(19).replace("{n}",c),Math.max(0,Math.min(a,b)-c),()=>T(6)+":\n"+a+" , "+b]},
+z=>{const a=r(3,9),b=r(2,5);return[`${a*b+r(1,b-1)} ÷ ${b}\nbölümünden KALAN`,0]}
+];
+G[9]=z=>{const b=r(3,5+Math.floor(z/2)),k=r(1,b-1),a=r(2,6)*b+k;return[T(20)+"\n"+a+" ÷ "+b,k]};
+for(let n=30;n<130;n++){
+ const z=Math.floor((n-30)/14); // zorluk 0-7
+ const tip=n%10;
+ B.push({uret:()=>{const[y,c,once]=G[tip](z);let s=Math.max(3.5,8-z*.55)+c*.25+(tip===6?2.5:0);
+  if(n>=110&&tip%2===0&&c>0&&c<9)return[y+"\n(× 2)",c*2,s+1.5,once];
+  return[y,c,s,once]}});
+}
+const L={"tr": ["Türkçe", "Başlamak için dokun", "{n} kez bas", "BASMA", "Bu sayıyı unutma:", "Unutma dediğim sayı", "Ezberle", "Bölüm", "Oyun bitti", "Devam için dokun", "Toplam köşe", "7. bölümde kaç kedi vardı?", "MAVİ", "Yazı kırmızıysa 2,\nmaviyse 5 kez bas", "Ortadaki rakam", "İkinciyi geçtin.\nKaçıncısın?", "9 koyunun 7'si hariç hepsi öldü. Kaç kaldı?", "{n}. rakam", "{n} çiftse 2,\ntekse 4 kez bas", "Küçük sayı − {n}\n(eksiyse BASMA)", "Kalan", "Başardın!", "Önceki cevap + 1", "10'dan küçük asal sayı adedi"], "en": ["English", "Tap to start", "Press {n}×", "DON'T PRESS", "Remember this number:", "The number you remembered", "Memorize", "Level", "Game over", "Tap to continue", "Total corners", "How many cats in level 7?", "BLUE", "Red text: press 2,\nblue text: press 5", "Middle digit", "You pass 2nd place.\nYour place?", "All but 7 of 9 sheep die. How many left?", "Digit no. {n}", "{n} even: press 2,\nodd: press 4", "Smaller number − {n}\n(below 0: DON'T PRESS)", "Remainder", "You did it!", "Previous answer + 1", "How many primes below 10?"], "es": ["Español", "Toca para empezar", "Pulsa {n}×", "NO PULSES", "Recuerda este número:", "El número que memorizaste", "Memoriza", "Nivel", "Fin del juego", "Toca para seguir", "Total de esquinas", "¿Cuántos gatos en el nivel 7?", "AZUL", "Texto rojo: pulsa 2,\nazul: pulsa 5", "Cifra del medio", "Adelantas al 2º.\n¿En qué puesto vas?", "De 9 ovejas mueren todas menos 7. ¿Quedan?", "Cifra nº {n}", "{n} par: pulsa 2,\nimpar: pulsa 4", "Número menor − {n}\n(bajo 0: NO PULSES)", "Resto", "¡Lo lograste!", "Respuesta anterior + 1", "¿Cuántos primos menores que 10?"], "pt": ["Português", "Toque para começar", "Aperte {n}×", "NÃO APERTE", "Lembre este número:", "O número que você guardou", "Memorize", "Nível", "Fim de jogo", "Toque para continuar", "Total de cantos", "Quantos gatos no nível 7?", "AZUL", "Texto vermelho: aperte 2,\nazul: aperte 5", "Dígito do meio", "Você passa o 2º.\nSua posição?", "Das 9 ovelhas morrem todas menos 7. Restam?", "Dígito nº {n}", "{n} par: aperte 2,\nímpar: aperte 4", "Menor número − {n}\n(abaixo de 0: NÃO APERTE)", "Resto", "Você conseguiu!", "Resposta anterior + 1", "Quantos primos abaixo de 10?"], "fr": ["Français", "Touchez pour commencer", "Appuyez {n}×", "N’APPUYEZ PAS", "Retenez ce nombre :", "Le nombre retenu", "Mémorisez", "Niveau", "Partie terminée", "Touchez pour continuer", "Total des coins", "Combien de chats au niveau 7 ?", "BLEU", "Texte rouge : 2,\ntexte bleu : 5", "Chiffre du milieu", "Vous doublez le 2e.\nVotre place ?", "Sur 9 moutons, tous meurent sauf 7. Il en reste ?", "Chiffre n° {n}", "{n} pair : 2,\nimpair : 4", "Plus petit nombre − {n}\n(sous 0 : N’APPUYEZ PAS)", "Reste", "Bravo, gagné !", "Réponse précédente + 1", "Combien de nombres premiers sous 10 ?"], "de": ["Deutsch", "Zum Starten tippen", "Drücke {n}×", "NICHT DRÜCKEN", "Merke dir diese Zahl:", "Deine gemerkte Zahl", "Einprägen", "Level", "Spiel vorbei", "Zum Weiterspielen tippen", "Alle Ecken", "Wie viele Katzen in Level 7?", "BLAU", "Roter Text: 2×,\nblauer Text: 5×", "Mittlere Ziffer", "Du überholst den 2.\nDein Platz?", "Von 9 Schafen sterben alle bis auf 7. Rest?", "Ziffer Nr. {n}", "{n} gerade: 2×,\nungerade: 4×", "Kleinere Zahl − {n}\n(unter 0: NICHT DRÜCKEN)", "Rest", "Geschafft!", "Vorige Antwort + 1", "Wie viele Primzahlen unter 10?"], "ru": ["Русский", "Нажмите, чтобы начать", "Нажмите {n}×", "НЕ НАЖИМАТЬ", "Запомните число:", "Число, что вы запомнили", "Запомните", "Уровень", "Игра окончена", "Нажмите, чтобы продолжить", "Всего углов", "Сколько кошек было на уровне 7?", "СИНИЙ", "Текст красный: 2,\nсиний: 5", "Средняя цифра", "Вы обогнали второго.\nВаше место?", "Из 9 овец умерли все, кроме 7. Осталось?", "Цифра № {n}", "{n} чётное: 2,\nнечётное: 4", "Меньшее число − {n}\n(меньше 0: НЕ НАЖИМАТЬ)", "Остаток", "Победа!", "Прошлый ответ + 1", "Сколько простых чисел меньше 10?"], "ar": ["العربية", "المس للبدء", "اضغط {n} مرات", "لا تضغط", "تذكّر هذا الرقم:", "الرقم الذي حفظته", "احفظ", "المرحلة", "انتهت اللعبة", "المس للمتابعة", "مجموع الزوايا", "كم قطة في المرحلة 7؟", "أزرق", "النص أحمر: اضغط 2\nأزرق: اضغط 5", "الرقم الأوسط", "تجاوزت صاحب المركز الثاني.\nما مركزك؟", "9 خراف ماتت كلها إلا 7. كم بقي؟", "الرقم في الموضع {n}", "{n} زوجي: اضغط 2\nفردي: اضغط 4", "العدد الأصغر − {n}\n(أقل من 0: لا تضغط)", "باقي القسمة", "لقد فزت!", "الإجابة السابقة + 1", "كم عددًا أوليًا أصغر من 10؟"], "hi": ["हिन्दी", "शुरू करने के लिए छुएँ", "{n} बार दबाएँ", "मत दबाएँ", "यह संख्या याद रखें:", "याद की हुई संख्या", "याद करें", "स्तर", "खेल खत्म", "जारी रखने के लिए छुएँ", "कुल कोने", "स्तर 7 में कितनी बिल्लियाँ थीं?", "नीला", "लाल अक्षर: 2 बार,\nनीले अक्षर: 5 बार", "बीच का अंक", "आपने दूसरे को पीछे छोड़ा।\nआपका स्थान?", "9 भेड़ों में 7 को छोड़ सब मर गईं। कितनी बचीं?", "अंक क्रमांक {n}", "{n} सम: 2 बार,\nविषम: 4 बार", "छोटी संख्या − {n}\n(0 से कम: मत दबाएँ)", "शेषफल", "आप जीत गए!", "पिछला उत्तर + 1", "10 से छोटी कितनी अभाज्य संख्याएँ?"], "zh": ["中文", "点击开始", "按{n}次", "不要按", "记住这个数字：", "你记住的数字", "请记住", "关卡", "游戏结束", "点击继续", "角的总数", "第7关有几只猫？", "蓝色", "字是红色按2次，\n蓝色按5次", "中间的数字", "你超过了第二名，\n现在第几名？", "9只羊除7只外都死了，还剩几只？", "第{n}个数字", "{n}是偶数按2次，\n奇数按4次", "较小的数 − {n}\n（小于0：不要按）", "余数", "你通关了！", "上一题答案 + 1", "10以内有几个质数？"]};
+let dil="";try{dil=localStorage.d||""}catch(e){}
+const T=n=>L[dil||"en"][n+0];
+const $=id=>document.getElementById(id);
+let i=0,can=3,say=0,durum="menu",t,soru;
+let kayit=0;try{kayit=+localStorage.k||0}catch(e){}
+function ekran(yazi,alt){$("btn").innerHTML=yazi;$("alt").textContent=alt||""}
+function ciz(o){$("halka").style.background=`conic-gradient(#ffc857 ${o*360}deg,#2b1b52 0)`}
+function ust(){$("ust").textContent=`${T(7)} ${i+1}/${B.length}   ${"❤️".repeat(can)}`}
+function basla(){
+ const q=B[i];soru=q.uret?q.uret():q;const [y,,s,once]=soru;say=0;ust();ciz(1);
+ const oyna=()=>{durum="oyun";ekran(y);const son=Date.now()+s*1000;
+  t=setInterval(()=>{const k=(son-Date.now())/1000;ciz(Math.max(0,k/s));if(k<=0)bitir(say===soru[1])},50)};
+ if(once){durum="bekle";ekran(once());t=setTimeout(oyna,2000)}else oyna();
+}
+function bitir(dogru){
+ clearInterval(t);durum="bekle";
+ if(dogru){i++;if(i===B.length){durum="menu";kayit=0;kaydet();ekran("🏆\n"+T(21),T(9));return}
+  if(i%10===0){kayit=i;can=3;kaydet()}ekran("✓")}
+ else{can--;ust();if(!can){durum="menu";ekran(T(8),T(9)+" ("+(kayit+1)+")");return}ekran("✗")}
+ setTimeout(basla,900);
+}
+function kaydet(){try{localStorage.k=kayit}catch(e){}}
+$("btn").addEventListener("pointerdown",()=>{
+ if(durum==="menu"){durum="bekle";i=kayit;can=3;setTimeout(basla,300)}
+ else if(durum==="oyun"){say++;if(say>soru[1])bitir(false)}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&durum!=="menu"){clearInterval(t);clearTimeout(t);durum="menu";ekran("⏸",T(9));kayit=Math.floor(i/10)*10}});
+function dilSec(){clearInterval(t);clearTimeout(t);durum="menu";const d=$("dil");d.style.display="grid";d.innerHTML="";
+ for(const k in L){const e=document.createElement("button");e.textContent=L[k][0];e.onclick=()=>{dil=k;try{localStorage.d=k}catch(x){}d.style.display="none";bas()};d.appendChild(e)}}
+function bas(){document.documentElement.lang=dil;$("ust").textContent="";ciz(1);ekran("🔘\n"+T(1),"")}
+$("g").onclick=dilSec;dil?bas():dilSec();
+</script></html>
