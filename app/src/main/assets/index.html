@@ -1,13 +1,24 @@
 <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <style>
-body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;background:#1d1238;color:#fff;font-family:sans-serif;text-align:center;user-select:none;-webkit-user-select:none}
-#ust{font-size:20px;color:#ffc857}
-#halka{width:92vw;height:92vw;max-width:420px;max-height:420px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-#btn{width:82%;height:82%;border-radius:50%;border:0;background:#3a2470;color:#fff;font-size:23px;font-weight:bold;padding:22px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:pre-line}
-#btn:active{transform:scale(.96);background:#503399}
-#dil{display:none;position:fixed;inset:0;background:#1d1238;grid-template-columns:1fr 1fr;gap:12px;padding:24px;z-index:2;overflow:auto}#dil button,#g{background:#3a2470;color:#fff;border:0;border-radius:14px;font-size:20px;padding:10px}#btn,#alt{unicode-bidi:plaintext}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{--h:265;margin:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 18px 34px;background:radial-gradient(circle at 50% 55%,hsl(var(--h) 65% 30%),hsl(var(--h) 70% 8%) 75%);color:#fff;font-family:sans-serif;text-align:center;user-select:none;-webkit-user-select:none}
+#bar{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:bold}
+#g{background:#ffffff1f;border:0;border-radius:50%;width:46px;height:46px;font-size:22px}
+#yol{width:100%;height:10px;border-radius:9px;background:#ffffff22;overflow:hidden}#yol i{display:block;height:100%;background:#ffd34d;transition:width .4s}
+#ust{font-size:26px;font-weight:900}
+#halka{width:90vw;height:90vw;max-width:440px;max-height:440px;border-radius:50%;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 22px hsl(var(--h) 100% 65%))}
+#btn{width:86%;height:86%;border-radius:50%;border:0;padding:24px;white-space:pre-line;font-size:30px;font-weight:900;color:#fff;background:radial-gradient(circle at 35% 25%,hsl(var(--h) 80% 62%),hsl(var(--h) 75% 30%));box-shadow:inset 0 -14px 28px #0007,inset 0 8px 16px #fff5;text-shadow:0 2px 5px #0009;touch-action:manipulation}
+#btn:active{transform:scale(.93)}
+#btn.ok{background:radial-gradient(circle,#4be38a,#127a43);font-size:90px;animation:zip .4s}
+#btn.no{background:radial-gradient(circle,#ff6b6b,#8f1d2c);font-size:56px;animation:salla .4s}
+@keyframes zip{50%{transform:scale(1.1)}}@keyframes salla{25%{transform:translateX(-18px)}75%{transform:translateX(18px)}}
+#alt{font-size:34px;min-height:90px;letter-spacing:4px;word-break:break-all;color:#ffd34d}
+.par{position:fixed;width:11px;height:11px;border-radius:3px;pointer-events:none}
+#dil{display:none;position:fixed;inset:0;background:hsl(265 70% 10%);grid-template-columns:1fr 1fr;gap:14px;padding:40px 22px;z-index:2;overflow:auto;align-content:center}
+#dil button{background:linear-gradient(135deg,#6c3fd1,#3a2470);color:#fff;border:0;border-radius:18px;font-size:21px;font-weight:bold;padding:18px}
+#btn,#alt{unicode-bidi:plaintext}
 </style>
-<div id="dil"></div><button id="g">🌐</button><div id="ust"></div><div id="halka"><button id="btn"></button></div><div id="alt"></div>
+<div id="dil"></div><div id="bar"><span id="puan"></span><button id="g">🌐</button></div><div id="yol"><i id="dolu"></i></div><div id="ust"></div><div id="halka"><button id="btn"></button></div><div id="alt"></div>
 <script>
 const P=n=>T(2).replace("{n}",n);
 const F=(y,c,s,once)=>({uret:()=>[y(),c,s,once&&(()=>once())]});
@@ -49,28 +60,36 @@ let i=0,can=3,say=0,durum="menu",t,soru;
 let kayit=0;try{kayit=+localStorage.k||0}catch(e){}
 function ekran(yazi,alt){$("btn").innerHTML=yazi;$("alt").textContent=alt||""}
 function ciz(o){$("halka").style.background=`conic-gradient(#ffc857 ${o*360}deg,#2b1b52 0)`}
-function ust(){$("ust").textContent=`${T(7)} ${i+1}/${B.length}   ${"❤️".repeat(can)}`}
+let seri=0,puan=0,bekle,ses;try{puan=+localStorage.p||0;kayit=Math.min(kayit,B.length-1)}catch(e){}
+function cal(f,d){try{ses=ses||new AudioContext();const o=ses.createOscillator(),v=ses.createGain();o.type="triangle";o.frequency.value=f;v.gain.value=.15;v.gain.exponentialRampToValueAtTime(.001,ses.currentTime+d);o.connect(v);v.connect(ses.destination);o.start();o.stop(ses.currentTime+d)}catch(e){}}
+function titre(x){try{navigator.vibrate(x)}catch(e){}}
+function patlat(){for(let n=0;n<40;n++){const p=document.createElement("i");p.className="par";p.style.cssText=`left:50%;top:55%;background:hsl(${n*37} 95% 62%)`;document.body.appendChild(p);const a=Math.random()*6.3,r=90+Math.random()*220;p.animate([{transform:"none",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) rotate(500deg)`,opacity:0}],{duration:800,easing:"ease-out"}).onfinish=()=>p.remove()}}
+function ust(){document.body.style.setProperty("--h",(265+Math.floor(i/10)*47)%360);$("ust").textContent=`${T(7)} ${i+1}/${B.length}`;$("puan").textContent=`⭐ ${puan}  🔥 ${seri}`;$("dolu").style.width=i/B.length*100+"%"}
+function temizle(){clearInterval(t);clearTimeout(t);clearTimeout(bekle)}
 function basla(){
- const q=B[i];soru=q.uret?q.uret():q;const [y,,s,once]=soru;say=0;ust();ciz(1);
+ temizle();const q=B[i];soru=q.uret?q.uret():q;const [y,c,s,once]=soru;say=0;ust();ciz(1);$("btn").className="";
  const oyna=()=>{durum="oyun";ekran(y);const son=Date.now()+s*1000;
-  t=setInterval(()=>{const k=(son-Date.now())/1000;ciz(Math.max(0,k/s));if(k<=0)bitir(say===soru[1])},50)};
- if(once){durum="bekle";ekran(once());t=setTimeout(oyna,2000)}else oyna();
+  t=setInterval(()=>{const k=(son-Date.now())/1000;ciz(Math.max(0,k/s));if(k<=0)bitir(say===c)},40)};
+ if(once){durum="bekle";ekran(once());t=setTimeout(oyna,1800)}else oyna();
 }
 function bitir(dogru){
- clearInterval(t);durum="bekle";
- if(dogru){i++;if(i===B.length){durum="menu";kayit=0;kaydet();ekran("🏆\n"+T(21),T(9));return}
-  if(i%10===0){kayit=i;can=3;kaydet()}ekran("✓")}
- else{can--;ust();if(!can){durum="menu";ekran(T(8),T(9)+" ("+(kayit+1)+")");return}ekran("✗")}
- setTimeout(basla,900);
+ temizle();durum="bekle";const b=$("btn");
+ if(dogru){seri++;puan+=10*Math.min(seri,10);i++;kayit=i%B.length;kaydet();ekran("✓");b.className="ok";patlat();cal(660,.15);setTimeout(()=>cal(990,.25),110);titre(40);
+  if(i===B.length){durum="menu";i=0;ekran("🏆\n"+T(21),T(9));return}}
+ else{seri=0;ekran("✗\n"+say+" ≠ "+soru[1]);b.className="no";cal(150,.4);titre([80,60,80])}
+ try{localStorage.p=puan}catch(e){}
+ t=setTimeout(basla,dogru?650:1300);
 }
 function kaydet(){try{localStorage.k=kayit}catch(e){}}
 $("btn").addEventListener("pointerdown",()=>{
- if(durum==="menu"){durum="bekle";i=kayit;can=3;setTimeout(basla,300)}
- else if(durum==="oyun"){say++;if(say>soru[1])bitir(false)}
+ if(durum==="menu"){durum="bekle";i=kayit;$("btn").className="";t=setTimeout(basla,200)}
+ else if(durum==="oyun"){say++;cal(300+say*35,.08);titre(12);$("alt").textContent="●".repeat(say);
+  if(say>soru[1])return bitir(false);
+  clearTimeout(bekle);bekle=setTimeout(()=>bitir(say===soru[1]),1400)}
 });
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&durum!=="menu"){clearInterval(t);clearTimeout(t);durum="menu";ekran("⏸",T(9));kayit=Math.floor(i/10)*10}});
-function dilSec(){clearInterval(t);clearTimeout(t);durum="menu";const d=$("dil");d.style.display="grid";d.innerHTML="";
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&durum!=="menu"){temizle();durum="menu";$("btn").className="";ekran("⏸",T(9))}});
+function dilSec(){temizle();durum="menu";const d=$("dil");d.style.display="grid";d.innerHTML="";
  for(const k in L){const e=document.createElement("button");e.textContent=L[k][0];e.onclick=()=>{dil=k;try{localStorage.d=k}catch(x){}d.style.display="none";bas()};d.appendChild(e)}}
-function bas(){document.documentElement.lang=dil;$("ust").textContent="";ciz(1);ekran("🔘\n"+T(1),"")}
+function bas(){document.documentElement.lang=dil;$("ust").textContent="ONE BUTTON";$("btn").className="";ciz(1);ekran("▶\n"+T(1),"")}
 $("g").onclick=dilSec;dil?bas():dilSec();
 </script></html>
