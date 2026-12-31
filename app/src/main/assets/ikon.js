@@ -9,7 +9,7 @@ const IK={"🌐":"M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12
 const RE=new RegExp("("+Object.keys(IK).join("|")+")\\uFE0F?","u");
 function cevir(n){
  if(n.nodeType===1){if(n.tagName!=="svg")[...n.childNodes].forEach(cevir);return}
- if(n.nodeType!==3)return;const m=n.data.match(RE);if(!m)return;
+ if(n.nodeType!==3||!n.parentNode)return;const m=n.data.match(RE);if(!m)return;
  const kalan=n.splitText(m.index);kalan.data=kalan.data.slice(m[0].length);
  const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("class","ik"+(m[1]==="⭐"||m[1]==="👑"?" dolu":""));
  s.innerHTML=`<path d="${IK[m[1]]}"/>`;n.parentNode.insertBefore(s,kalan);cevir(kalan)}

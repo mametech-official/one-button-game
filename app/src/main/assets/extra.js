@@ -21,7 +21,7 @@ basla=()=>{
  eskiBasla();
  if(i>9&&i%10===5)b.innerHTML=`<span style="display:inline-block;transform:scaleX(-1)">${b.innerHTML}</span>`;
 };
-function ozelSoru(q,carpan){const asil=B[i],x=q.uret?q.uret():q;B[i]=[x[0],x[1],x[2]*carpan,x[3]&&x[3]()];eskiBasla();B[i]=asil}
+function ozelSoru(q,carpan){const asil=B[i],x=q.uret?q.uret():q;B[i]=[x[0],x[1],x[2]*carpan,x[3]];eskiBasla();B[i]=asil}
 function hazirla(yazi,c){temizle();ust();ciz(1);$("btn").className="";ekran(yazi);say=0;soru=[yazi,c];durum="ozel"}
 function tut(){const s=2+Math.floor(Math.random()*(2+i/30));hazirla(`✋\n${s}s`,s);
  $("btn").onpointerdown=()=>{if(durum!=="ozel")return;const a=Date.now();cal(400,.2);
@@ -76,3 +76,13 @@ const c=document.createElement("canvas");c.id="gok";document.body.prepend(c);con
 c.width=innerWidth;c.height=innerHeight;
 const y=[...Array(60)].map(()=>[gercek()*c.width,gercek()*c.height,gercek()*3+1]);
 (function akis(){x.clearRect(0,0,c.width,c.height);for(const p of y){p[1]-=p[2]*.25;if(p[1]<0)p[1]=c.height;x.fillStyle=`rgba(255,255,255,${p[2]/7})`;x.beginPath();x.arc(p[0],p[1],p[2]*1.4,0,7);x.fill()}requestAnimationFrame(akis)})();
+
+// yeni soru türleri (dilden bağımsız)
+function yeniSoru(tur){const z=Math.min(7,Math.floor((i-30)/14)),r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+ if(tur===2){const f=r(2,3),a=r(1,4),d=[0,1,2,3].map(k=>a+k*f),g=r(1,3),c=d[g];d[g]="?";return[d.join(", "),c,6-z*.3+c*.25]}
+ const set=tur?["▲","■","●","◆"]:["↑","↓","←","→"],hedef=set[r(0,3)],n=r(2,4+Math.floor(z/2)),a=Array(n).fill(hedef);
+ for(let k=8+z*2-n;k>0;k--)a.splice(r(0,a.length),0,set.filter(x=>x!==hedef)[r(0,2)]);
+ return[`${hedef} = ?\n${a.join(" ")}`,n,7-z*.35+n*.25]}
+const onceki=basla;
+basla=()=>{if(!gun&&i>=30&&(i%10===1||i%10===4||i%10===7)){boss=0;$("btn").style.transform="";$("alt").textContent="";return ozelSoru(yeniSoru(i%10===1?0:i%10===4?1:2),1)}onceki()};
+function geri(){if($("dil").style.display!=="none"&&$("dil").style.display){$("dil").style.display="none";don();return true}if(durum!=="menu"){don();return true}return false}
