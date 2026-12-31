@@ -39,6 +39,7 @@ body{background:radial-gradient(ellipse at 50% 52%,hsl(var(--h) 80% 26%),hsl(cal
 #btn:active{transform:translateY(9px);box-shadow:0 3px 0 hsl(var(--h) 70% 16%),inset 0 3px 2px #fff6}
 #btn::after{content:"";position:absolute;left:18%;top:5%;width:64%;height:28%;border-radius:50%;background:linear-gradient(#fff5,#fff0);pointer-events:none}
 .yuv{display:grid;place-items:center;grid-auto-flow:column;gap:3px;border:1px solid #ffffff30;border-radius:50%;background:linear-gradient(160deg,#ffffff2b,#ffffff08);box-shadow:0 6px 14px #0007,inset 0 1px 1px #fff5;font-size:19px}
+#zor{display:flex;gap:10px;margin-top:22px}#zor button{background:#ffffff14;border:2px solid #ffffff30;border-radius:16px;font-size:12px;padding:10px 14px;min-width:96px}#zor button.secili{background:#7c3aed;border-color:#ffd34d}#zor small{font-size:15px}
 </style>
 <div id="dil"></div><div id="bar"><span id="puan"></span><button id="g">🌐</button></div><div id="yol"><i id="dolu"></i></div><div id="ust"></div><div id="halka"><button id="btn"></button></div><div id="alt"></div>
 <script>
@@ -90,8 +91,8 @@ function ust(){document.body.style.setProperty("--h",(265+Math.floor(i/10)*47)%3
 function temizle(){clearInterval(t);clearTimeout(t);clearTimeout(bekle)}
 function basla(){
  temizle();const q=B[i];soru=q.uret?q.uret():q;const [y,c,s,once]=soru;say=0;ust();ciz(1);$("btn").className="";
- const oyna=()=>{durum="oyun";ekran(y);const son=Date.now()+s*1000;
-  t=setInterval(()=>{const k=(son-Date.now())/1000;ciz(Math.max(0,k/s));if(k<=0)bitir(say===c)},40)};
+ const oyna=()=>{durum="oyun";ekran(y);const sure=Math.max(s*(window.hiz||1),c*.3+2),son=Date.now()+sure*1000;
+  t=setInterval(()=>{const k=(son-Date.now())/1000;ciz(Math.max(0,k/sure));if(k<=0)bitir(say===c)},40)};
  if(once){durum="bekle";ekran(once());t=setTimeout(oyna,1800)}else oyna();
 }
 function bitir(dogru){

@@ -2,6 +2,8 @@ const $$=(h,css,f)=>{const e=document.createElement("button");e.innerHTML=h;e.cl
 const al=(k,v)=>{try{return JSON.parse(localStorage[k])}catch(e){return v}};
 const yaz=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
 let yildiz=al("y",{}),acik=al("a",kayit),hak=al("h",5),sessiz=al("s",false),boss=0,gun=null,oran=1,zaman=[];
+let mod=al("z",1);const hizla=()=>window.hiz=[1.6,1,.65][mod];hizla();
+const AD={tr:["Kolay","Normal","Zor"],en:["Easy","Normal","Hard"],es:["Fácil","Normal","Difícil"],pt:["Fácil","Normal","Difícil"],fr:["Facile","Normal","Difficile"],de:["Leicht","Normal","Schwer"],ru:["Легко","Обычно","Сложно"],ar:["سهل","عادي","صعب"],hi:["आसान","सामान्य","कठिन"],zh:["简单","普通","困难"]};
 const eskiBasla=basla,eskiBitir=bitir,eskiCiz=ciz,eskiCal=cal,gercek=Math.random;
 ciz=o=>{oran=o;eskiCiz(o)};
 cal=(f,s)=>{if(!sessiz)eskiCal(f,s)};
@@ -23,13 +25,13 @@ function ozelSoru(q,carpan){const asil=B[i],x=q.uret?q.uret():q;B[i]=[x[0],x[1],
 function hazirla(yazi,c){temizle();ust();ciz(1);$("btn").className="";ekran(yazi);say=0;soru=[yazi,c];durum="ozel"}
 function tut(){const s=2+Math.floor(Math.random()*(2+i/30));hazirla(`✋\n${s}s`,s);
  $("btn").onpointerdown=()=>{if(durum!=="ozel")return;const a=Date.now();cal(400,.2);
-  $("btn").onpointerup=$("btn").onpointercancel=()=>{$("btn").onpointerup=$("btn").onpointercancel=null;if(durum!=="ozel")return;const g=(Date.now()-a)/1000;say=g.toFixed(1);bitir(Math.abs(g-s)<(i>80?.3:.5))}}}
+  $("btn").onpointerup=$("btn").onpointercancel=()=>{$("btn").onpointerup=$("btn").onpointercancel=null;if(durum!=="ozel")return;const g=(Date.now()-a)/1000;say=g.toFixed(1);bitir(Math.abs(g-s)<[.7,i>80?.35:.5,.25][mod])}}}
 function ritim(){const k=3+Math.floor(i/45),ara=[];for(let j=1;j<k;j++)ara.push(gercek()<.5?350:700);
  hazirla("🥁 👂",k);durum="bekle";let z=600;
  [0,...ara].forEach(a=>{z+=a;setTimeout(()=>{if(soru[1]===k){cal(520,.12);$("btn").animate([{filter:"brightness(2.5)"},{filter:"none"}],250)}},z)});
  t=setTimeout(()=>{ekran("🥁 👆");durum="ozel";zaman=[];
   $("btn").onpointerdown=()=>{if(durum!=="ozel")return;zaman.push(Date.now());cal(520,.12);$("alt").textContent="●".repeat(zaman.length);
-   if(zaman.length===k){say="🥁";bitir(ara.every((a,j)=>Math.abs(zaman[j+1]-zaman[j]-a)<220))}}},z+400)}
+   if(zaman.length===k){say="🥁";bitir(ara.every((a,j)=>Math.abs(zaman[j+1]-zaman[j]-a)<[300,220,160][mod]))}}},z+400)}
 $("btn").addEventListener("pointerdown",()=>{if(durum==="oyun"&&!gun&&i>9&&i%10===8)$("btn").style.transform=`translate(${gercek()*90-45}px,${gercek()*120-60}px) scale(.8)`});
 
 bitir=dogru=>{
@@ -38,6 +40,7 @@ bitir=dogru=>{
   const p=gun.p;gun=null;durum="menu";ekran(`📅\n${p}/10\n▶`);$("alt").innerHTML="";$("alt").appendChild($$("📤","yuv",()=>{const m=`One Button 📅 ${p}/10 ⭐`;window.Android?Android.paylas(m):navigator.share&&navigator.share({text:m})}));return}
  if(boss){if(dogru&&--boss){temizle();durum="bekle";ekran("✓");t=setTimeout(basla,500);return}if(!dogru)boss=3;else{hak+=2;yaz("h",hak)}}
  if(dogru){yildiz[i]=Math.max(yildiz[i]||0,oran>.5?3:oran>.25?2:1);acik=Math.max(acik,Math.min(i+1,B.length-1));yaz("y",yildiz);yaz("a",acik)}
+ if(!dogru&&mod===2&&!boss&&i>0){i--;kayit=i;kaydet()}
  eskiBitir(dogru);if(dogru)$("alt").textContent="⭐".repeat(yildiz[i-1]||3);
 };
 function don(){temizle();gun=null;boss=0;Math.random=gercek;durum="menu";$("btn").onpointerdown=null;$("btn").className="";$("btn").style.transform="";ciz(1);ekran("▶\n"+T(1))}
@@ -60,11 +63,13 @@ dilSec=()=>{don();const d=$("dil"),K=Object.keys(L),ad=360/K.length;let aci=-K.i
  const el=K.map(k=>{const e=document.createElement("b");e.textContent=L[k][0];w.appendChild(e);return e});
  const sec=()=>((Math.round(-aci/ad)%K.length)+K.length)%K.length;
  const orta=$$("","orta",()=>{dil=K[sec()];try{localStorage.d=dil}catch(e){}d.style.display="none";bas()});w.appendChild(orta);
- const guncel=()=>{const R=w.clientWidth*.38;el.forEach((e,j)=>{const a=(j*ad+aci-90)*Math.PI/180;e.style.transform=`translate(-50%,-50%) translate(${Math.cos(a)*R}px,${Math.sin(a)*R}px) scale(${j===sec()?1.35:.9})`;e.className=j===sec()?"sec":""});orta.innerHTML=L[K[sec()]][0]+"<br>✓"};
+ const z=document.createElement("div");z.id="zor";d.appendChild(z);
+ const zciz=()=>{z.innerHTML="";const k=dil||K[sec()];[0,1,2].forEach(m=>z.appendChild($$("⭐".repeat(m+1)+"<small>"+AD[K[sec()]][m]+"</small>",m===mod?"secili":"",()=>{mod=m;yaz("z",m);hizla();zciz()})))};
+ const guncel=()=>{const R=w.clientWidth*.38;el.forEach((e,j)=>{const a=(j*ad+aci-90)*Math.PI/180;e.style.transform=`translate(-50%,-50%) translate(${Math.cos(a)*R}px,${Math.sin(a)*R}px) scale(${j===sec()?1.35:.9})`;e.className=j===sec()?"sec":""});orta.innerHTML=L[K[sec()]][0]+"<br>✓";zciz()};
  const acisi=e=>{const r=w.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
- w.onpointerdown=e=>{if(e.target!==orta){son=acisi(e);w.setPointerCapture(e.pointerId)}};
- w.onpointermove=e=>{if(son===null)return;const a=acisi(e),once=sec();aci+=((a-son+540)%360)-180;son=a;if(once!==sec()){cal(700,.05);titre(10)}guncel()};
- w.onpointerup=w.onpointercancel=()=>{son=null;aci=Math.round(aci/ad)*ad;guncel()};guncel()};
+ let bas0=null,yol=0;w.onpointerdown=e=>{if(!orta.contains(e.target)){bas0=el.indexOf(e.target);yol=0;son=acisi(e);w.setPointerCapture(e.pointerId)}};
+ w.onpointermove=e=>{if(son===null)return;const a=acisi(e),once=sec();const fark=((a-son+540)%360)-180;aci+=fark;yol+=Math.abs(fark);son=a;if(once!==sec()){cal(700,.05);titre(10)}guncel()};
+ w.onpointerup=w.onpointercancel=e=>{if(son===null)return;son=null;if(e.type==="pointerup"&&yol<6&&bas0>=0){aci=-bas0*ad;guncel();cal(700,.05);return}aci=Math.round(aci/ad)*ad;guncel()};guncel()};
 $("g").onclick=dilSec;ciz2();dil||dilSec();
 
 const c=document.createElement("canvas");c.id="gok";document.body.prepend(c);const x=c.getContext("2d");
