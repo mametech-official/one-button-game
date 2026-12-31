@@ -2,5 +2,5 @@ plugins { id 'com.android.application' }
 android {
     namespace 'com.oyun.tekdugme'
     compileSdk 34
-    defaultConfig { applicationId 'com.oyun.tekdugme'; minSdk 24; targetSdk 34; versionCode 4; versionName "4.0" }
+    defaultConfig { applicationId 'com.oyun.tekdugme'; minSdk 24; targetSdk 34; versionCode 5; versionName "5.0" }
 }

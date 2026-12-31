@@ -17,6 +17,16 @@ body{--h:265;margin:0;height:100vh;overflow:hidden;display:flex;flex-direction:c
 #dil{display:none;position:fixed;inset:0;background:hsl(265 70% 10%);grid-template-columns:1fr 1fr;gap:14px;padding:40px 22px;z-index:2;overflow:auto;align-content:center}
 #dil button{background:linear-gradient(135deg,#6c3fd1,#3a2470);color:#fff;border:0;border-radius:18px;font-size:21px;font-weight:bold;padding:18px}
 #btn,#alt{unicode-bidi:plaintext}
+#gok{position:fixed;inset:0;z-index:-1}body{isolation:isolate;padding-bottom:14px}
+#halka{width:80vw;height:80vw;border:6px double #ffffff55;padding:4px}
+#btn{border:5px solid #fff6;border-radius:42%;transition:transform .15s,border-radius .4s}
+#alt{min-height:54px;font-size:26px}#ust{text-shadow:0 0 14px #fff8}
+#araclar{display:flex;gap:10px}.yuv{width:58px;height:58px;border-radius:20px;border:2px solid #fff5;background:linear-gradient(#ffffff40,#ffffff10);color:#fff;font-size:20px}
+#dil.harita{grid-template-columns:repeat(4,1fr);align-content:start}#dil .dugum{aspect-ratio:1;border-radius:50%;padding:0}small{display:block;font-size:9px}
+#dil.cark{flex-direction:column;justify-content:center;align-items:center;padding:0}#ok{font-size:34px;color:#ffd34d}
+#teker{position:relative;width:96vw;height:96vw;max-width:460px;max-height:460px;border-radius:50%;touch-action:none;background:conic-gradient(#7b3fe4,#e4408f,#f59e0b,#10b981,#0ea5e9,#7b3fe4);box-shadow:0 0 45px #a78bfa}
+#teker b{position:absolute;left:50%;top:50%;font-size:14px;background:#0008;padding:7px;border-radius:12px}#teker b.sec{background:#fff;color:#2a1060}
+#dil .orta{position:absolute;left:27%;top:27%;width:46%;height:46%;border-radius:50%;font-size:26px;border:5px solid #fff8}
 </style>
 <div id="dil"></div><div id="bar"><span id="puan"></span><button id="g">🌐</button></div><div id="yol"><i id="dolu"></i></div><div id="ust"></div><div id="halka"><button id="btn"></button></div><div id="alt"></div>
 <script>
@@ -92,4 +102,4 @@ function dilSec(){temizle();durum="menu";const d=$("dil");d.style.display="grid"
  for(const k in L){const e=document.createElement("button");e.textContent=L[k][0];e.onclick=()=>{dil=k;try{localStorage.d=k}catch(x){}d.style.display="none";bas()};d.appendChild(e)}}
 function bas(){document.documentElement.lang=dil;$("ust").textContent="ONE BUTTON";$("btn").className="";ciz(1);ekran("▶\n"+T(1),"")}
 $("g").onclick=dilSec;dil?bas():dilSec();
-</script></html>
+</script><script src="extra.js"></script></html>
